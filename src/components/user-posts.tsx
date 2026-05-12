@@ -26,8 +26,13 @@ function getLocalPosts(userId: number): Post[] {
     return [];
   }
 
-  const parsed = JSON.parse(raw) as Post[];
-  return Array.isArray(parsed) ? parsed : [];
+  try {
+    const parsed = JSON.parse(raw) as Post[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    localStorage.removeItem(key);
+    return [];
+  }
 }
 
 function saveLocalPosts(userId: number, posts: Post[]) {
